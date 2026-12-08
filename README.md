@@ -1,8 +1,16 @@
-# Fair Image Classifiers Under Unknown Distribution Shifts
+<div align="center">
 
-AAAI 2027 | Tangzheng Lian, Yijing Ren, Guanhe Huang, Guanyu Hu, Oya Celiktutan
+# Fair Image Classifiers<br>Under Unknown Distribution Shifts
 
-[arXiv](https://arxiv.org/abs/2612.09088) · [PDF](https://arxiv.org/pdf/2612.09088) · Camera-ready: TBD
+**AAAI 2027 | Tangzheng Lian, Yijing Ren, Guanhe Huang, Guanyu Hu, Oya Celiktutan**
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.09088-b31b1b.svg)](https://arxiv.org/pdf/2612.09088)
+![Paper: TBD](https://img.shields.io/badge/Paper-TBD-555555.svg)
+[![License](https://img.shields.io/badge/License-CC--BY--4.0-777777.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
+
+</div>
 
 ## Setup
 
