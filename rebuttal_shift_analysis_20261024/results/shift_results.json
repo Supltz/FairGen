@@ -1,0 +1,54 @@
+[
+  {
+    "source": "celeba",
+    "target": "facet",
+    "source_train_n": 36617,
+    "target_test_n": 2337,
+    "label_jsd_bits": 0.11147941480866974,
+    "feature_mmd2_mean": 0.13537424651162602,
+    "feature_mmd2_sd": 0.0019057120097871665,
+    "source_train_test_mmd2_mean": 0.0003823883468860423,
+    "source_train_test_mmd2_sd": 0.0003363122924899245,
+    "sample_n_each": 1000,
+    "repetitions": 5
+  },
+  {
+    "source": "facet",
+    "target": "celeba",
+    "source_train_n": 7007,
+    "target_test_n": 4899,
+    "label_jsd_bits": 0.1016996083872133,
+    "feature_mmd2_mean": 0.13038167928354008,
+    "feature_mmd2_sd": 0.0022400338384722827,
+    "source_train_test_mmd2_mean": -7.78304134076091e-05,
+    "source_train_test_mmd2_sd": 2.1479679284389865e-05,
+    "sample_n_each": 1000,
+    "repetitions": 5
+  },
+  {
+    "source": "rafdb",
+    "target": "affectnet",
+    "source_train_n": 7208,
+    "target_test_n": 70765,
+    "label_jsd_bits": 0.021028317828315733,
+    "feature_mmd2_mean": 0.046425941361262525,
+    "feature_mmd2_sd": 0.0013096108652337973,
+    "source_train_test_mmd2_mean": 0.0001849811958492431,
+    "source_train_test_mmd2_sd": 8.059705856583578e-05,
+    "sample_n_each": 1000,
+    "repetitions": 5
+  },
+  {
+    "source": "affectnet",
+    "target": "rafdb",
+    "source_train_n": 129242,
+    "target_test_n": 4110,
+    "label_jsd_bits": 0.02390545400708044,
+    "feature_mmd2_mean": 0.04397991041827676,
+    "feature_mmd2_sd": 0.0005198195733734552,
+    "source_train_test_mmd2_mean": -2.89159963662744e-05,
+    "source_train_test_mmd2_sd": 0.00016574106950330135,
+    "sample_n_each": 1000,
+    "repetitions": 5
+  }
+]

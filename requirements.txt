@@ -1,0 +1,10 @@
+torch
+torchvision
+open_clip_torch
+numpy
+pandas
+Pillow
+PyYAML
+tqdm
+wandb
+scipy

@@ -1,0 +1,46 @@
+# Run from the repository root. Prepare the datasets locally and update these paths.
+# Do not commit datasets, annotations, pretrained weights, caches, or checkpoints.
+batch_size: 1024
+num_workers: 4
+epochs: 200
+patience: 6
+lr: 1.0e-2
+weight_decay: 1.0e-4
+device: cuda
+pin_memory: false
+output_root: ./outputs
+wandb_project: FairGen
+
+datasets:
+  celeba:
+    builder: prepared_multiclass_csv
+    image_dir: ./data/celeba
+    annotation_file: ./data/annotations/celeba.csv
+  facet:
+    builder: prepared_multiclass_csv
+    image_dir: ./data/facet
+    annotation_file: ./data/annotations/facet.csv
+  rafdb:
+    builder: fer_split_csvs
+    image_dir: ./data/rafdb/images
+    split_files:
+      train: ./data/rafdb/train.csv
+      val: ./data/rafdb/valid.csv
+      test: ./data/rafdb/test.csv
+    columns:
+      image_path: name
+      label: expression
+      group: race
+      sample_id: name
+  affectnet:
+    builder: fer_split_csvs
+    image_dir: ./data/affectnet/images
+    split_files:
+      train: ./data/affectnet/train.csv
+      val: ./data/affectnet/valid.csv
+      test: ./data/affectnet/test.csv
+    columns:
+      image_path: name
+      label: expression
+      group: race
+      sample_id: name
