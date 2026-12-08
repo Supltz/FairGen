@@ -31,8 +31,7 @@ REPEATS = 5
 
 
 def normalized_mmd2(x, y, sigma2):
-    # V-statistic: squared distance between empirical kernel mean embeddings.
-    # With 0 <= RBF kernel <= 1 this estimate divided by 2 lies in [0,1].
+    # Divide RBF MMD² by 2 to bound it in [0, 1].
     x, y = x.double(), y.double()
     kxx = torch.exp(-squared_distances(x, x) / (2 * sigma2))
     kyy = torch.exp(-squared_distances(y, y) / (2 * sigma2))

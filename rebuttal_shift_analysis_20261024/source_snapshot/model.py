@@ -218,11 +218,9 @@ class OursModel(nn.Module):
             beta_e = self.alpha0 * math.exp(-self.anneal_gamma * float(epoch))
             u_tilde = F.normalize((1.0 - beta_e) * fused + beta_e * projected, dim=-1)
         else:
-            # At inference we use the plain representation, so B_fair is not required.
             u_tilde = fused
 
         logits = self.classifier(u_tilde)
-        # logits = u_tilde @ self.class_text_features.T
         return {
             "logits": logits,
             "features": h,

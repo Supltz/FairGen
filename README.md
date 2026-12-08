@@ -7,22 +7,26 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.09088-b31b1b.svg)](https://arxiv.org/pdf/2612.09088)
 ![Paper: TBD](https://img.shields.io/badge/Paper-TBD-555555.svg)
 [![License](https://img.shields.io/badge/License-CC--BY--4.0-777777.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
+[![Python](https://img.shields.io/badge/Python-3.11.7-3776ab.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-ee4c2c.svg)](https://pytorch.org/)
 
 </div>
 
 ## Setup
 
-1. Install the dependencies: `pip install -r requirements.txt` (Python 3.10+).
-2. Obtain the datasets and annotations from the official providers, prepare them locally, and fill in [`config.yaml`](config.yaml). See `python prepare_celeba.py --help` and `python prepare_facet_single_person.py --help`. Follow the dataset providers' terms.
-3. Download the [OpenCLIP ViT-L/14 weights](https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K) and set `FAIRGEN_CLIP_WEIGHTS` to your local weight file, or let OpenCLIP download them automatically. Datasets, per-example annotations, model weights, and caches are not included.
+1. Install the dependencies: `pip install -r requirements.txt`.
+2. Prepare the datasets and annotations, then set their paths in [`config.yaml`](config.yaml).
+   - Hairstyle: [CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) and [FACET](https://ai.meta.com/datasets/facet/).
+   - Facial expression: RAF-DB and [AffectNet](https://mohammadmahoor.com/pages/databases/affectnet/).
+
+   For CelebA and FACET, see `python prepare_celeba.py --help` and `python prepare_facet_single_person.py --help`. Follow the dataset providers' terms.
+3. Download the [OpenCLIP ViT-L/14 weights](https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K) and set `FAIRGEN_CLIP_WEIGHTS` to the weight file, or let OpenCLIP download them.
 
 ## Training
 
 ```bash
 python cache_teacher_features.py
-WANDB_MODE=disabled python train.py --source_dataset rafdb --target_dataset affectnet
+python train.py --source_dataset rafdb --target_dataset affectnet
 ```
 
 Change the dataset arguments for another direction. The default teacher cache is `./teacher_cache`; override it with `FAIRGEN_TEACHER_CACHE_DIR`.

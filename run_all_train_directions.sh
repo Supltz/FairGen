@@ -21,9 +21,6 @@ run_direction() {
   wait "$pid"
 }
 
-# run_direction "celeba" "facet"
-# run_direction "facet" "celeba"
-# run_direction "rafdb" "affectnet"
 run_direction "affectnet" "rafdb"
 
 echo "All sequential training runs completed."

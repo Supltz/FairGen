@@ -48,7 +48,7 @@ def squared_distances(x, y):
 
 
 def mmd2(x, y, sigma2):
-    # Float64 prevents cancellation in near-zero, within-domain comparisons.
+    # Use float64 near zero.
     x = x.double()
     y = y.double()
     kxx = torch.exp(-squared_distances(x, x) / (2 * sigma2))

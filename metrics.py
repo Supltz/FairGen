@@ -39,7 +39,6 @@ def fairness_metrics(
     C * choose(G, 2) from the paper. Do not renormalize the weighted sum.
     """
     if num_groups is None:
-        # Compatibility for standalone callers without a declared group set.
         known_groups, groups = torch.unique(groups, sorted=True, return_inverse=True)
         num_groups = known_groups.numel()
 
